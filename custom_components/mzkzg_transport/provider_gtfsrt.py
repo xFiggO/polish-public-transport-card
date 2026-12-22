@@ -110,6 +110,11 @@ async def fetch(coord: "PolishTransportCoordinator") -> dict:
     if city_cfg.get("rt_url_tram"):
             tram_delays = await _get_rt_delays(session, city_cfg["rt_url_tram"], trip_entries, stop_id, day_start)
             delays.update(tram_delays)
+    cancelled_trips: set = set()
+    if city_cfg.get("live_source") == "zbiorkom_warsaw":
+        from .warszawa_live import async_get_live
+        live_delays, cancelled_trips = await async_get_live(coord, session, gtfs, stop_id, stop_times, day_start)
+        delays.update(live_delays)
 
     departures = []
     for st in stop_times:
@@ -165,6 +170,7 @@ async def fetch(coord: "PolishTransportCoordinator") -> dict:
             "wheelchair_accessible": trip_data.get("wheelchair"),
             "bike_allowed": trip_data.get("bike"),
             "provider": coord.provider,
+            **({"cancelled": True} if trip_id in cancelled_trips else {}),
         })
 
     # Enrich with vehicle capabilities if available

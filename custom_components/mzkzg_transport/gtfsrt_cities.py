@@ -98,6 +98,8 @@ GTFSRT_CITIES = {
         "rt_url": "https://mkuran.pl/gtfs/warsaw/vehicles.pb",
         "alerts_url": "https://mkuran.pl/gtfs/warsaw/alerts.pb",
         "positions_url": "https://mkuran.pl/gtfs/warsaw/positions.json",
+        # Fork: mkuran has no TripUpdates for Warsaw; delays come from zbiorkom.live
+        "live_source": "zbiorkom_warsaw",
         "label": "ZTM Warszawa",
     },
     "gtfsrt_elk": {
